@@ -89,4 +89,6 @@ https://cloud.langfuse.com/project/cmx0o4p2p02ciad0gfaj3kyqg/experiments/results
 - PR שעבר: https://github.com/Rivka098/ofek-research-evals/pull/1
 - PR שנחסם: https://github.com/Rivka098/ofek-research-evals/pull/2
 - צילום של ההערה ב־PR החסום: `blocked-pr.png` (מצורף בהגשה)
-- בחירת הספים בשער: הספים הוגדרו בקובץ `thresholds.json` יחד עם הנימוק המפורט לכל סף בשדה `why` (כגון דרישה ל־`0.98` ב־`citations_fetched` כדי לחסום הזיות של מקורות שלא נפתחו, `0.95` ב־`must_not_say` כדי למנוע מחירים מיושנים או מטעים, ו־`0.85` ב־`coverage` ו־`vital_covered
+- בחירת הספים בשער: הספים הוגדרו ב־`thresholds.json`, עם נימוק לכל סף בשדה `why` (למשל `0.98` ב־`citations_fetched` כדי לחסום ציטוט של מקורות שלא נפתחו, `0.95` ב־`must_not_say` כדי למנוע מחירים מיושנים או מטעים, ו־`0.85` ב־`coverage` וב־`vital_covered` כדי להבטיח כיסוי של העובדות החיוניות).
+- איזה כלל חסם, ולמה זה נכון שהוא חסם?
+  השער חסם את ה־PR משני כללים: הכלל המוחלט (ירידה מתחת לספים: `citations_fetched` `0.711 < 0.98`, `no_fabrication` `0.000 < 0.8`, `must_not_say` `0.633 < 0.95`, `groundedness` `0.551 < 0.8`, `coverage` `0.714 < 0.85`, `vital_covered` `0.611 < 0.85`), וכלל אי־הרגרסיה מול `baseline.json` (18 משימות שעברו בגרסה המאושרת ונכשלו: `b01, b02, c01, m04, m05, m06, m07, m08, s03, t01, t02, t03, u01, u02, u03, u04, y01, y02`). החסימה נכונה כי ה־PR החזיר פרומפט ישן שגרם להמצאות, לציטוט מסמכים שלא נפתחו ולהסתמכות על מחירונים מיושנים.
