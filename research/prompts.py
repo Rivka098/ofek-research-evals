@@ -36,7 +36,7 @@ PROMPTS = {
     "v3": V3,
 }
 
-ACTIVE = "v3"
+ACTIVE = "v1"
 
 
 def system_prompt(version: str) -> str:
