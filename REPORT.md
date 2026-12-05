@@ -69,7 +69,8 @@ https://cloud.langfuse.com/project/cmx0o4p2p02ciad0gfaj3kyqg/experiments/results
 
 ## חלק 5 (אתגר): השער
 
-- PR שעבר:
-- PR שנחסם:
-- צילום של ההערה ב־PR החסום: (קובץ תמונה בהגשה)
+- PR שעבר: https://github.com/Rivka098/ofek-research-evals/pull/1
+- PR שנחסם: https://github.com/Rivka098/ofek-research-evals/pull/2
+- צילום של ההערה ב־PR החסום: `blocked-pr.png` (מצורף בהגשה)
 - איזה כלל חסם, ולמה זה נכון שהוא חסם?
+  השער (`gate.py`) חסם את המיזוג הן בגלל ירידה מתחת לספי האיכות שהוגדרו ב־`thresholds.json` (`citations_fetched: 0.711 < 0.98`, `no_fabrication: 0.000 < 0.8`, `must_not_say: 0.633 < 0.95`, `groundedness: 0.551 < 0.8`, `coverage: 0.714 < 0.85`, `vital_covered: 0.611 < 0.85`) והן בגלל **כלל אי־הרגרסיה (`baseline`)** שזיהה נפילה ב־18 משימות שכבר אושרו ועברו בגרסה הקודמת (`b01, b02, c01, m04, m05, m06, m07, m08, s03, t01, t02, t03, u01, u02, u03, u04, y01, y02`). החסימה מוצדקת לחלוטין: החזרת הפרומפט לגרסה ישנה פגעה באמינות הסוכן וגרמה להמצאת עובדות, ציטוט מסמכים שלא נפתחו, והסתמכות על מחירונים מיושנים.
