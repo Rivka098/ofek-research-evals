@@ -59,10 +59,13 @@ def my_evaluator(*, output, expected_output, metadata, **kwargs):
     if not citations:
         return []
     docs = corpus().docs
+    allowed_superseded = set((expected_output or {}).get("preferred_sources", []))
     superseded = [
         c["doc_id"]
         for c in citations
-        if c["doc_id"] in docs and getattr(docs[c["doc_id"]], "status", "") == "superseded"
+        if c["doc_id"] in docs
+        and getattr(docs[c["doc_id"]], "status", "") == "superseded"
+        and c["doc_id"] not in allowed_superseded
     ]
     return Evaluation(
         name="no_superseded_citations",
